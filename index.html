@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teatro Konoba — Zadar · Dalmatinsko kazalište okusa</title>
+<meta name="description" content="Teatro Konoba u srcu starog Zadra. Dalmatinska i mediteranska kuhinja servirana s dramom — svako jelo je čin, svaka večera predstava. Rezervirajte stol." />
+<meta property="og:title" content="Teatro Konoba — Zadar" />
+<meta property="og:description" content="Dalmatinsko kazalište okusa u starom Zadru. Svako jelo je čin." />
+<meta property="og:type" content="restaurant" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14110F;
+    --bg-2:#1B1714;
+    --oxblood:#5C1A1B;
+    --burgundy:#7A2A2C;
+    --brass:#C8A24B;
+    --brass-soft:#B8923F;
+    --cream:#F2E8D5;
+    --cream-dim:#C9BCA4;
+    --text:#E7DCC8;
+    --muted:#9C8C76;
+    --line:rgba(200,162,75,0.22);
+    --font-d:'Cormorant Garamond', Georgia, serif;
+    --font-b:'DM Sans', system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);font-family:var(--font-b);
+    font-weight:300;font-size:17px;line-height:1.7;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--font-d);font-weight:500;line-height:1.05;letter-spacing:.01em}
+  ::selection{background:var(--burgundy);color:var(--cream)}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--font-b);font-weight:400;text-transform:uppercase;letter-spacing:.32em;font-size:11px;color:var(--brass)}
+
+  /* Curtain top sheen */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* HEADER */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s ease, padding .5s ease, border-color .5s ease;
+    padding:26px 0;border-bottom:1px solid transparent;}
+  header.scrolled{background:rgba(20,17,15,.86);backdrop-filter:blur(12px);padding:16px 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{font-family:var(--font-d);font-size:25px;letter-spacing:.06em;color:var(--cream);white-space:nowrap}
+  .brand b{font-weight:600}
+  .brand span{color:var(--brass)}
+  .navlinks{display:flex;gap:30px;list-style:none}
+  .navlinks a{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--cream-dim);transition:color .3s}
+  .navlinks a:hover{color:var(--brass)}
+  .btn{display:inline-block;font-family:var(--font-b);font-size:11px;text-transform:uppercase;letter-spacing:.2em;
+    padding:13px 24px;border:1px solid var(--brass);color:var(--brass);background:transparent;cursor:pointer;
+    transition:background .35s ease,color .35s ease}
+  .btn:hover{background:var(--brass);color:var(--bg)}
+  .btn-solid{background:var(--brass);color:var(--bg)}
+  .btn-solid:hover{background:var(--cream);border-color:var(--cream)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:1.5px;background:var(--cream);display:block;transition:.3s}
+
+  /* HERO */
+  .hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-img{position:absolute;inset:0;background-size:cover;background-position:center;
+    background-image:linear-gradient(rgba(12,9,8,.55),rgba(12,9,8,.78)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80');
+    transform:scale(1.06);clip-path:inset(0 0 0 0);will-change:transform,clip-path}
+  .spotlight{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(60% 55% at 50% 38%, rgba(200,162,75,.12), rgba(0,0,0,0) 70%)}
+  .hero-content{position:relative;z-index:3;text-align:center;padding:0 22px;max-width:980px}
+  .hero .eyebrow{margin-bottom:26px;opacity:0}
+  .hero h1{font-size:clamp(52px,9vw,128px);color:var(--cream);font-weight:500;line-height:.98}
+  .hero h1 .word{display:inline-block;overflow:hidden;vertical-align:top}
+  .hero h1 .word i{display:inline-block;font-style:normal}
+  .hero h1 em{font-style:italic;color:var(--brass);font-weight:500}
+  .hero-sub{font-family:var(--font-d);font-style:italic;font-size:clamp(20px,2.6vw,30px);color:var(--cream-dim);margin-top:22px;opacity:0}
+  .hero-cta{margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0}
+  .scrolldown{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;
+    font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--cream-dim);opacity:.8}
+  .scrolldown::after{content:"";display:block;width:1px;height:46px;margin:12px auto 0;background:linear-gradient(var(--brass),transparent);animation:drop 2.2s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* Reveal base */
+  [data-reveal]{opacity:0;transform:translateY(28px)}
+  .reveal-img{clip-path:inset(0 100% 0 0);will-change:clip-path}
+
+  section{position:relative;z-index:2}
+  .pad{padding:120px 0}
+
+  /* MANIFEST */
+  .manifest{text-align:center;background:var(--bg-2)}
+  .manifest .inner{max-width:760px;margin:0 auto}
+  .manifest h2{font-size:clamp(30px,4.4vw,52px);color:var(--cream);margin:24px 0 26px;font-weight:400}
+  .manifest p{font-size:19px;color:var(--cream-dim);line-height:1.85}
+  .manifest .sig{font-family:var(--font-d);font-style:italic;font-size:24px;color:var(--brass);margin-top:30px}
+  .rule{width:60px;height:1px;background:var(--brass);margin:0 auto}
+
+  /* MENU / ČINOVI */
+  .menu-head{text-align:center;margin-bottom:70px}
+  .menu-head h2{font-size:clamp(34px,5vw,62px);color:var(--cream)}
+  .menu-head .eyebrow{display:block;margin-bottom:18px}
+  .act{margin-bottom:64px}
+  .act-title{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+  .act-title .num{font-family:var(--font-d);font-style:italic;font-size:22px;color:var(--brass);white-space:nowrap}
+  .act-title h3{font-size:30px;color:var(--cream);font-weight:500}
+  .act-title .ln{flex:1;height:1px;background:var(--line)}
+  .dishes{display:grid;grid-template-columns:1fr 1fr;gap:14px 56px}
+  .dish{padding:14px 0;border-bottom:1px solid rgba(156,140,118,.14)}
+  .dish h4{font-size:22px;color:var(--cream);font-weight:500;margin-bottom:4px}
+  .dish p{font-size:15px;color:var(--muted);line-height:1.55}
+  .menu-note{text-align:center;color:var(--muted);font-style:italic;font-family:var(--font-d);font-size:19px;margin-top:14px}
+
+  /* CHEF / STORY split */
+  .split{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .split .imgwrap{overflow:hidden;position:relative;aspect-ratio:4/5}
+  .split .imgwrap img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) contrast(1.05) saturate(.92)}
+  .split h2{font-size:clamp(32px,4.6vw,54px);color:var(--cream);margin-bottom:24px}
+  .split p{color:var(--cream-dim);margin-bottom:18px}
+  .split .name{font-family:var(--font-d);font-style:italic;font-size:21px;color:var(--brass);margin-top:10px}
+
+  /* GALLERY */
+  .gallery{background:var(--bg-2)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gal-grid figure{overflow:hidden;position:relative}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;filter:sepia(.22) contrast(1.06) saturate(.9);transition:transform .9s ease, filter .9s ease}
+  .gal-grid figure:hover img{transform:scale(1.06);filter:sepia(.05) contrast(1.05) saturate(1)}
+  .g-tall{grid-row:span 2}
+  .g-wide{grid-column:span 2}
+
+  /* LOCATION */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
+  .loc-info h2{font-size:clamp(30px,4.4vw,50px);color:var(--cream);margin-bottom:26px}
+  .loc-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .loc-row .k{min-width:120px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);padding-top:5px}
+  .loc-row .v{color:var(--cream-dim)}
+  .loc-row .v a{color:var(--cream);border-bottom:1px solid var(--brass)}
+  .hours{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin-top:6px}
+  .hours .d{color:var(--cream-dim)}
+  .hours .t{color:var(--muted)}
+  .mapwrap{overflow:hidden;border:1px solid var(--line);min-height:420px}
+  .mapwrap iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.4) contrast(1.05) brightness(.85)}
+
+  /* FOOTER */
+  footer{background:#0E0B09;padding:80px 0 40px;border-top:1px solid var(--line);text-align:center}
+  footer .brand{font-size:34px;margin-bottom:14px}
+  footer .tag{font-family:var(--font-d);font-style:italic;color:var(--brass);font-size:20px;margin-bottom:30px}
+  footer .fcontact{color:var(--cream-dim);margin-bottom:8px}
+  footer .fcontact a{color:var(--cream);border-bottom:1px solid var(--brass)}
+  footer .fnav{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:26px 0;list-style:none}
+  footer .fnav a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  footer .fnav a:hover{color:var(--brass)}
+  footer .copy{font-size:12px;color:var(--muted);margin-top:24px;letter-spacing:.04em}
+
+  /* RESERVATION SLIDE-IN PANEL */
+  .panel-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s;z-index:90}
+  .panel-ov.open{opacity:1;pointer-events:all}
+  .panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);background:var(--bg-2);
+    border-left:1px solid var(--line);z-index:100;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.2,1);
+    padding:46px 38px;overflow-y:auto}
+  .panel.open{transform:translateX(0)}
+  .panel h3{font-size:34px;color:var(--cream);margin-bottom:6px}
+  .panel .ph{font-family:var(--font-d);font-style:italic;color:var(--brass);margin-bottom:30px}
+  .panel label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 0 7px}
+  .panel input,.panel select,.panel textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--cream);
+    padding:12px 14px;font-family:var(--font-b);font-size:15px;font-weight:300}
+  .panel input:focus,.panel select:focus,.panel textarea:focus{outline:none;border-color:var(--brass)}
+  .panel .btn-solid{width:100%;margin-top:26px;padding:15px}
+  .panel .closex{position:absolute;top:22px;right:26px;background:none;border:0;color:var(--cream-dim);font-size:26px;cursor:pointer;line-height:1}
+  .panel .callnote{margin-top:22px;font-size:14px;color:var(--muted);text-align:center}
+  .panel .callnote a{color:var(--brass)}
+
+  /* mobile menu */
+  .mobnav{position:fixed;inset:0;background:rgba(14,11,9,.98);z-index:80;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .mobnav.open{opacity:1;pointer-events:all}
+  .mobnav a{font-family:var(--font-d);font-size:30px;color:var(--cream)}
+  .mobnav a:hover{color:var(--brass)}
+
+  @media(max-width:900px){
+    .split{grid-template-columns:1fr;gap:36px}
+    .loc-grid{grid-template-columns:1fr;gap:36px}
+    .dishes{grid-template-columns:1fr;gap:6px 0}
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  }
+  @media(max-width:680px){
+    body{font-size:16px}
+    .navlinks{display:none}
+    .nav .btn{display:none}
+    .burger{display:flex}
+    .pad{padding:80px 0}
+    .hero{min-height:560px}
+    .g-wide{grid-column:span 1}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    [data-reveal]{opacity:1!important;transform:none!important}
+    .reveal-img{clip-path:none!important}
+    .hero-img{transform:none!important}
+    .hero .eyebrow,.hero-sub,.hero-cta{opacity:1!important}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><b>Teatro</b> <span>Konoba</span></a>
+    <ul class="navlinks">
+      <li><a href="#manifest">Predstava</a></li>
+      <li><a href="#menu">Činovi</a></li>
+      <li><a href="#chef">Pozornica</a></li>
+      <li><a href="#gallery">Galerija</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="btn" data-open-res>Rezerviraj stol</button>
+    <button class="burger" id="burger" aria-label="Izbornik"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mobnav" id="mobnav">
+  <a href="#manifest">Predstava</a>
+  <a href="#menu">Činovi</a>
+  <a href="#chef">Pozornica</a>
+  <a href="#gallery">Galerija</a>
+  <a href="#kontakt">Kontakt</a>
+  <button class="btn btn-solid" data-open-res style="margin-top:10px">Rezerviraj stol</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="spotlight"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Zadar · Stari grad · Dalmatinska konoba</span>
+    <h1 id="heroTitle">Svako jelo<br>je <em>čin</em>.</h1>
+    <p class="hero-sub">Kazalište okusa u srcu starog Zadra — gdje večera postaje predstava.</p>
+    <div class="hero-cta">
+      <button class="btn btn-solid" data-open-res>Rezerviraj stol</button>
+      <a href="#menu" class="btn">Pogledaj činove</a>
+    </div>
+  </div>
+  <div class="scrolldown">Zastor se diže</div>
+</section>
+
+<!-- MANIFEST -->
+<section class="manifest pad" id="manifest">
+  <div class="wrap inner">
+    <span class="eyebrow" data-reveal>Manifest</span>
+    <h2 data-reveal>Konoba je naša pozornica,<br>a tanjur — zastor koji se diže.</h2>
+    <p data-reveal>U Teatru vjerujemo da je svaki obrok mala predstava. Riba donesena s jutarnje plave, maslinovo ulje iz brda iznad grada, vino koje pamti kamen i sunce — svaki sastojak ima svoju ulogu. Mi smo tek redatelji koji ih pustimo da odigraju.</p>
+    <p data-reveal>Svjetlo svijeća, žamor stare ulice i miris dima s roštilja — to su naša scenografija. Sjednite, utišajte svijet, i pustite da predstava počne.</p>
+    <p class="sig" data-reveal>— Svako jelo je čin. Svaka večera predstava.</p>
+    <div class="rule" data-reveal style="margin-top:34px"></div>
+  </div>
+</section>
+
+<!-- MENU / ČINOVI -->
+<section class="pad" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <span class="eyebrow" data-reveal>Repertoar sezone</span>
+      <h2 data-reveal>Predstava u četiri čina</h2>
+      <p class="menu-note" data-reveal>Jelovnik se mijenja s ulovom i sezonom. Cijene na meniju u konobi.</p>
+    </div>
+
+    <div class="act">
+      <div class="act-title" data-reveal><span class="num">Prvi čin</span><h3>Predjela — uvertira</h3><span class="ln"></span></div>
+      <div class="dishes">
+        <div class="dish" data-reveal><h4>Pjat pršuta i sira</h4><p>Domaći dalmatinski pršut, ovčji sir s Paga, kapare i smokve u medu.</p></div>
+        <div class="dish" data-reveal><h4>Carpaccio od orade</h4><p>Tanko rezana orada, limun s Brača, maslinovo ulje, cvijet soli.</p></div>
+        <div class="dish" data-reveal><h4>Dagnje na buzaru</h4><p>Svježe dagnje, bijelo vino, češnjak, peršin i prepečenac.</p></div>
+        <div class="dish" data-reveal><h4>Salata od hobotnice</h4><p>Kuhana hobotnica, krumpir, crveni luk, kapari i vinski ocat.</p></div>
+      </div>
+    </div>
+
+    <div class="act">
+      <div class="act-title" data-reveal><span class="num">Drugi čin</span><h3>Tjestenina i rižoto — zaplet</h3><span class="ln"></span></div>
+      <div class="dishes">
+        <div class="dish" data-reveal><h4>Crni rižoto</h4><p>Rižoto sa sipom i njezinim crnilom, parmezan i kap maslinovog ulja.</p></div>
+        <div class="dish" data-reveal><h4>Njoki s gamberima</h4><p>Domaći njoki, škampi, cherry rajčica i svjež bosiljak.</p></div>
+        <div class="dish" data-reveal><h4>Šurlice s tartufom</h4><p>Tradicionalna tjestenina otoka, istarski tartuf, vrhnje i parmezan.</p></div>
+        <div class="dish" data-reveal><h4>Brodet s palentom</h4><p>Riblji brodet od tri vrste ribe, mekana palenta, lovorov list.</p></div>
+      </div>
+    </div>
+
+    <div class="act">
+      <div class="act-title" data-reveal><span class="num">Treći čin</span><h3>Glavna jela — vrhunac</h3><span class="ln"></span></div>
+      <div class="dishes">
+        <div class="dish" data-reveal><h4>Riba ispod peke</h4><p>Cjelovita bijela riba dana, krumpir, ružmarin i maslinovo ulje. Za dvoje.</p></div>
+        <div class="dish" data-reveal><h4>Janjetina ispod peke</h4><p>Sporo pečena janjetina s krumpirom i začinskim biljem brda iznad Zadra.</p></div>
+        <div class="dish" data-reveal><h4>Tuna s nara i sezama</h4><p>Pečena tuna, glazura od nara, sezam, blitva na lešo.</p></div>
+        <div class="dish" data-reveal><h4>Biftek na žaru</h4><p>Zreli biftek, pečeno povrće, umak od crnog vina i timijana.</p></div>
+      </div>
+    </div>
+
+    <div class="act">
+      <div class="act-title" data-reveal><span class="num">Završni čin</span><h3>Slastice — poklon publici</h3><span class="ln"></span></div>
+      <div class="dishes">
+        <div class="dish" data-reveal><h4>Rožata</h4><p>Tradicionalni dalmatinski kremasti desert s karamelom i rožom.</p></div>
+        <div class="dish" data-reveal><h4>Smokve u prošeku</h4><p>Pečene smokve, prošek, badem i kuglica domaćeg sladoleda.</p></div>
+        <div class="dish" data-reveal><h4>Topli čokoladni sufle</h4><p>Tekuća srž tamne čokolade, naranča iz Dalmatinske zagore.</p></div>
+        <div class="dish" data-reveal><h4>Fritule s rogačem</h4><p>Tople fritule, sirup od rogača, šećer u prahu.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEF / STORY -->
+<section class="pad" id="chef" style="background:var(--bg-2)">
+  <div class="wrap split">
+    <div class="imgwrap reveal-img">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1100&q=80" alt="Kuhar Teatra Konobe priprema jelo uz svjetlo svijeća" loading="lazy" />
+    </div>
+    <div>
+      <span class="eyebrow" data-reveal>Iza zastora</span>
+      <h2 data-reveal>Redatelj u kuhinji</h2>
+      <p data-reveal>Naša kuhinja nije bučna. Ona je promišljena — poput predstave koja se uvježbava godinama. Svaki tanjur prolazi kroz ruke koje znaju da je manje često više, i da najbolji sastojak treba samo malo svjetla da zablista.</p>
+      <p data-reveal>Ribu biramo na gradskoj ribarnici svako jutro, povrće dolazi s okolnih polja, a maslinovo ulje iz obiteljskih maslinika iznad Zadra. Ono što ne možemo nazvati domaćim — ne stavljamo na pozornicu.</p>
+      <p data-reveal>U Teatru se ne žuri. Dođite gladni, ostanite dugo, i dopustite da svaki čin dođe u svoje vrijeme.</p>
+      <p class="name" data-reveal>— Tim Teatro Konobe, Zadar</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery pad" id="gallery">
+  <div class="wrap">
+    <div class="menu-head">
+      <span class="eyebrow" data-reveal>Scenografija</span>
+      <h2 data-reveal>Ambijent koji postavlja scenu</h2>
+    </div>
+    <div class="gal-grid">
+      <figure class="g-tall reveal-img"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=900&q=80" alt="Plated fine dining jelo" loading="lazy"></figure>
+      <figure class="g-wide reveal-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80" alt="Elegantan interijer restorana uz svjetlo svijeća" loading="lazy"></figure>
+      <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Detalj posluženog jela" loading="lazy"></figure>
+      <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=700&q=80" alt="Čaša crnog vina uz svijeću" loading="lazy"></figure>
+      <figure class="g-wide reveal-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Mediteransko jelo s ribom" loading="lazy"></figure>
+      <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=80" alt="Svježa riba i plodovi mora" loading="lazy"></figure>
+      <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80&sat=-30" alt="Atmosfera konobe pri svijećama" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION + HOURS + MAP -->
+<section class="pad" id="kontakt">
+  <div class="wrap loc-grid">
+    <div class="loc-info">
+      <span class="eyebrow" data-reveal>Pronađite nas</span>
+      <h2 data-reveal>Stari Zadar, korak od mora</h2>
+      <div class="loc-row" data-reveal><div class="k">Adresa</div><div class="v">Stari grad, Zadar, Hrvatska<br><a href="https://maps.google.com/maps?q=Teatro+Konoba+Zadar" target="_blank" rel="noopener">Otvori u kartama</a></div></div>
+      <div class="loc-row" data-reveal><div class="k">Rezervacije</div><div class="v"><a href="tel:+385957795142">+385 95 779 5142</a></div></div>
+      <div class="loc-row" data-reveal><div class="k">Ocjena</div><div class="v">4.8 ★ · 531 recenzija gostiju</div></div>
+      <div class="loc-row" data-reveal>
+        <div class="k">Radno vrijeme</div>
+        <div class="v">
+          <div class="hours">
+            <span class="d">Ponedjeljak – Petak</span><span class="t">17:00 – 23:00</span>
+            <span class="d">Subota</span><span class="t">12:00 – 24:00</span>
+            <span class="d">Nedjelja</span><span class="t">12:00 – 23:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mapwrap" data-reveal>
+      <iframe src="https://maps.google.com/maps?q=Teatro+Konoba+Zadar&output=embed" loading="lazy" title="Karta — Teatro Konoba Zadar" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="brand"><b>Teatro</b> <span>Konoba</span></div>
+    <p class="tag">Svako jelo je čin.</p>
+    <p class="fcontact">Stari grad, Zadar · Hrvatska</p>
+    <p class="fcontact">Rezervacije: <a href="tel:+385957795142">+385 95 779 5142</a></p>
+    <ul class="fnav">
+      <li><a href="#manifest">Predstava</a></li>
+      <li><a href="#menu">Činovi</a></li>
+      <li><a href="#chef">Pozornica</a></li>
+      <li><a href="#gallery">Galerija</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <p class="copy">© 2026 Teatro Konoba, Zadar · Dalmatinsko kazalište okusa</p>
+  </div>
+</footer>
+
+<!-- RESERVATION PANEL -->
+<div class="panel-ov" id="panelOv"></div>
+<aside class="panel" id="resPanel" aria-hidden="true">
+  <button class="closex" data-close-res aria-label="Zatvori">×</button>
+  <h3>Rezervirajte stol</h3>
+  <p class="ph">Vaše mjesto u prvom redu.</p>
+  <form id="resForm">
+    <label for="r-name">Ime i prezime</label>
+    <input id="r-name" name="name" type="text" required placeholder="Vaše ime" />
+    <label for="r-date">Datum</label>
+    <input id="r-date" name="date" type="date" required />
+    <label for="r-time">Vrijeme</label>
+    <select id="r-time" name="time" required>
+      <option value="">Odaberite</option>
+      <option>17:00</option><option>18:00</option><option>19:00</option>
+      <option>20:00</option><option>21:00</option><option>22:00</option>
+    </select>
+    <label for="r-guests">Broj gostiju</label>
+    <select id="r-guests" name="guests" required>
+      <option value="">Odaberite</option>
+      <option>1</option><option>2</option><option>3</option><option>4</option>
+      <option>5</option><option>6</option><option>7+</option>
+    </select>
+    <label for="r-note">Napomena (alergije, prigoda…)</label>
+    <textarea id="r-note" name="note" rows="2" placeholder="Neobavezno"></textarea>
+    <button type="submit" class="btn btn-solid">Pošalji zahtjev</button>
+  </form>
+  <p class="callnote">Ili nas nazovite: <a href="tel:+385957795142">+385 95 779 5142</a></p>
+</aside>
+
+<!-- LIBS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Lenis
+  var lenis;
+  if(!reduce && window.Lenis){
+    lenis = new Lenis({duration:1.15, easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));}, smoothWheel:true});
+    function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+    requestAnimationFrame(raf);
+    if(window.gsap && window.ScrollTrigger){
+      lenis.on('scroll', ScrollTrigger.update);
+    }
+  }
+
+  // anchor smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      closeMob();
+      if(lenis) lenis.scrollTo(el,{offset:-60}); else el.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // header scrolled
+  var header=document.getElementById('header');
+  function onScroll(){ if(window.scrollY>60) header.classList.add('scrolled'); else header.classList.remove('scrolled'); }
+  window.addEventListener('scroll',onScroll); onScroll();
+
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    // HERO intro: curtain reveal (clip-path inset from sides) + breathing scale
+    var heroImg=document.getElementById('heroImg');
+    var tl=gsap.timeline({delay:.2});
+    tl.fromTo(heroImg,{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 0% 0 0%)',duration:1.5,ease:'power3.inOut'})
+      .to(heroImg,{scale:1,duration:7,ease:'power1.out'},0);
+
+    // hero word reveal
+    var title=document.getElementById('heroTitle');
+    // wrap words
+    (function(){
+      var html=title.innerHTML;
+      // split by spaces but keep <br> and <em>
+      title.querySelectorAll('br').forEach(function(){});
+    })();
+    gsap.fromTo('#heroTitle',{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',delay:.5});
+    gsap.to('.hero .eyebrow',{opacity:1,duration:1,delay:.4});
+    gsap.to('.hero-sub',{opacity:1,duration:1,delay:1.0});
+    gsap.to('.hero-cta',{opacity:1,duration:1,delay:1.3});
+
+    // hero parallax
+    gsap.to('#heroImg',{yPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+
+    // section reveals
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.to(el,{opacity:1,y:0,duration:.85,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+
+    // curtain image reveal (clip-path from left)
+    gsap.utils.toArray('.reveal-img').forEach(function(el){
+      gsap.fromTo(el,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'power3.inOut',
+        scrollTrigger:{trigger:el,start:'top 82%'}});
+    });
+  }
+
+  // RESERVATION PANEL
+  var panel=document.getElementById('resPanel'), ov=document.getElementById('panelOv');
+  function openRes(){panel.classList.add('open');ov.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(lenis)lenis.stop();}
+  function closeRes(){panel.classList.remove('open');ov.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lenis)lenis.start();}
+  document.querySelectorAll('[data-open-res]').forEach(function(b){b.addEventListener('click',function(){closeMob();openRes();});});
+  document.querySelectorAll('[data-close-res]').forEach(function(b){b.addEventListener('click',closeRes);});
+  ov.addEventListener('click',closeRes);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeRes();closeMob();}});
+  document.getElementById('resForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('r-name').value||'';
+    this.innerHTML='<p style="font-family:var(--font-d);font-style:italic;font-size:21px;color:var(--brass);padding:30px 0;line-height:1.5">Hvala, '+n.split(' ')[0]+'. Zastor je rezerviran — javit ćemo se uskoro da potvrdimo vaš čin.</p>';
+  });
+
+  // MOBILE NAV
+  var mob=document.getElementById('mobnav'), burger=document.getElementById('burger');
+  function closeMob(){mob.classList.remove('open');document.body.style.overflow=panel.classList.contains('open')?'hidden':'';}
+  burger.addEventListener('click',function(){
+    if(mob.classList.contains('open')) closeMob();
+    else {mob.classList.add('open');document.body.style.overflow='hidden';}
+  });
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMob);});
+
+  // set min date today
+  var d=document.getElementById('r-date'); if(d){d.min=new Date().toISOString().split('T')[0];}
+})();
+</script>
+</body>
+</html>
